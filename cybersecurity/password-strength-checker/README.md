@@ -36,6 +36,12 @@ Example Results
 - Common password: Flagged as predictable.
 - Strong password: Passes the basic security checks.
 
+Test Results
+
+The screenshot below shows a successful test using a fictional password.
+
+![Password Strength Checker Test](strong-password-test.png)
+
 Security Notice
 
 This is an educational cybersecurity project. It is not a complete password security audit. Do not enter real or sensitive passwords.
