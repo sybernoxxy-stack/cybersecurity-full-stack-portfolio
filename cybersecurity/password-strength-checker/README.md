@@ -1,31 +1,49 @@
-Python Password Strength Checker
+Python Password Strength Checker V2.0
 
 Project Overview
 
-A beginner-friendly Python cybersecurity tool that evaluates password strength using basic security criteria.
+A Python-based cybersecurity tool designed to evaluate password strength using basic security checks and provide recommendations for improving password security.
 
-Objectives
+Features
 
-- Check password length.
-- Identify uppercase and lowercase letters.
-- Detect numbers and special characters.
-- Classify password strength.
-- Recommend improvements.
+- Password length evaluation.
+- Uppercase and lowercase letter detection.
+- Number and special character detection.
+- Common and predictable password detection.
+- Security scoring system (0–7).
+- Password strength classification.
+- Security improvement recommendations.
 
-Technologies
+Technologies Used
 
 - Python 3
 - Regular Expressions
-- Git and GitHub
+- String manipulation
 
-Security Purpose
+How to Run
 
-This project demonstrates basic password security principles and encourages stronger password creation.
+1. Install Python 3.
+2. Download or clone this repository.
+3. Run:
 
-Project Status
+python password_strength_checker.py
 
-In development.
+4. Enter a fictional test password when prompted.
 
-Disclaimer
+Example Results
 
-This tool is for educational purposes. Never enter real or sensitive passwords into demonstration tools.
+- Weak password: Receives improvement recommendations.
+- Common password: Flagged as predictable.
+- Strong password: Passes the basic security checks.
+
+Security Notice
+
+This is an educational cybersecurity project. It is not a complete password security audit. Do not enter real or sensitive passwords.
+
+Author
+
+Sybernoxxy Technologies Limited
+
+License
+
+MIT License
