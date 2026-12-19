@@ -1,25 +1,37 @@
-
 import socket
 from datetime import datetime
 
+PORTS = {
+    21: "FTP",
+    22: "SSH",
+    23: "Telnet",
+    25: "SMTP",
+    53: "DNS",
+    80: "HTTP",
+    110: "POP3",
+    143: "IMAP",
+    443: "HTTPS",
+    3306: "MySQL",
+    5432: "PostgreSQL",
+    8080: "HTTP Alternative"
+}
+
 
 def scan_port(target, port):
-    """Check whether a TCP port is open."""
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
             sock.settimeout(1)
-            result = sock.connect_ex((target, port))
-            return result == 0
-    except socket.error:
+            return sock.connect_ex((target, port)) == 0
+    except OSError:
         return False
 
 
 def main():
     print("=" * 45)
-    print("       PYTHON TCP NETWORK SCANNER")
+    print("       PYTHON NETWORK SCANNER V2.0")
     print("=" * 45)
 
-    target = input("Enter your authorized test IP: ").strip()
+    target = input("Enter authorized test IPv4 address: ").strip()
 
     try:
         socket.inet_aton(target)
@@ -27,23 +39,45 @@ def main():
         print("Invalid IPv4 address.")
         return
 
-    ports = [22, 53, 80, 443, 3000, 3306, 8080]
+    results = []
+    started = datetime.now()
 
     print("\nTarget:", target)
-    print("Started:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    print("Started:", started.strftime("%Y-%m-%d %H:%M:%S"))
     print("\nScanning selected TCP ports...\n")
 
-    open_ports = []
-
-    for port in ports:
+    for port, service in PORTS.items():
         if scan_port(target, port):
-            print(f"[OPEN] TCP port {port}")
-            open_ports.append(port)
+            status = "OPEN"
+            results.append((port, service, status))
+            print(f"[OPEN] {port} - {service}")
         else:
-            print(f"[CLOSED/FILTERED] TCP port {port}")
+            status = "CLOSED/FILTERED"
+            print(f"[CLOSED/FILTERED] {port} - {service}")
 
-    print("\nScan complete.")
-    print("Open ports found:", len(open_ports))
+    print("\n" + "=" * 45)
+    print("SCAN SUMMARY")
+    print("=" * 45)
+    print("Target:", target)
+    print("Ports tested:", len(PORTS))
+    print("Open ports:", len(results))
+
+    filename = "network_scan_report.txt"
+
+    with open(filename, "w") as report:
+        report.write("PYTHON NETWORK SCANNER V2.0\n")
+        report.write(f"Target: {target}\n")
+        report.write(f"Date: {started}\n")
+        report.write("\nOPEN PORTS:\n")
+
+        if results:
+            for port, service, status in results:
+                report.write(f"{port} - {service} - {status}\n")
+        else:
+            report.write("No open ports detected.\n")
+
+    print("\nReport saved as:", filename)
+    print("Scan complete!")
 
 
 if __name__ == "__main__":
