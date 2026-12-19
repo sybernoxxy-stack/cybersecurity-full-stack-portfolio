@@ -31,3 +31,29 @@ This project is intended for educational purposes and authorized testing only. A
 Project Status
 
 Completed initial working version.
+
+
+Advanced Network Scanner V2.0
+
+An improved TCP network scanner built with Python.
+
+Additional Features
+
+- Custom TCP port selection.
+- Concurrent scanning using ThreadPoolExecutor.
+- Open, closed, and filtered port classification.
+- Scan duration measurement.
+- Automatic text report generation.
+
+Test Results
+
+Tested against the local loopback address "127.0.0.1" using five TCP ports.
+
+- Ports tested: 5
+- Open ports: 0
+- Closed ports: 5
+- Filtered ports: 0
+
+Generated Report
+
+"advanced_network_scan_report.txt"
