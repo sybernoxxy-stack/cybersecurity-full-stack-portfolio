@@ -1,0 +1,35 @@
+# HTTP Security Headers Analyzer - Default Configuration
+
+scanner:
+  timeout: 10
+  max_redirects: 10
+  verify_tls: true
+  user_agent: "Sybernoxxy-HTTP-Security-Analyzer/1.0"
+  retries: 2
+  retry_backoff: 0.5
+
+analysis:
+  check_hsts: true
+  check_csp: true
+  check_x_content_type_options: true
+  check_x_frame_options: true
+  check_referrer_policy: true
+  check_permissions_policy: true
+  check_cookie_security: true
+
+risk:
+  critical_score: 90
+  high_score: 70
+  medium_score: 40
+  low_score: 1
+
+reporting:
+  output_directory: "reports"
+  formats:
+    - json
+    - csv
+    - html
+
+logging:
+  level: "INFO"
+  file: "httpsec_analyzer.log"
