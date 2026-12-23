@@ -27,6 +27,7 @@ class ScanResult:
     final_url: str | None = None
     status_code: int | None = None
     redirects: list[str] = field(default_factory=list)
+    headers: dict[str, str] = field(default_factory=dict)
     findings: list[HeaderFinding] = field(default_factory=list)
     cookies: list[dict[str, Any]] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
