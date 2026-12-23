@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "http-security-headers-analyzer"
+version = "1.0.0"
+description = "Enterprise-oriented HTTP security headers assessment and reporting tool"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Sybernoxxy Technologies Limited" }
+]
+dependencies = [
+    "requests>=2.32.0",
+    "PyYAML>=6.0.2"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0"
+]
+
+[project.scripts]
+httpsec-analyzer = "httpsec_analyzer.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
